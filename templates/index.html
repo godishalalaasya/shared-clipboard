@@ -20,9 +20,46 @@
 
     <h2>Saved text</h2>
     {% if saved_text %}
-      <p class="saved-text">{{ saved_text }}</p>
+      <p class="saved-text" id="saved-text">{{ saved_text }}</p>
+      <button type="button" id="copy-button">Copy</button>
     {% else %}
       <p>Nothing saved yet.</p>
     {% endif %}
+
+    <script>
+      const copyButton = document.getElementById("copy-button");
+
+      if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+          const text = document.getElementById("saved-text").textContent;
+          let copied = false;
+
+          try {
+            // Modern way, works on HTTPS and localhost.
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch (error) {
+            // Fallback for plain HTTP on the phone: copy from a temporary text box.
+            const tempBox = document.createElement("textarea");
+            tempBox.value = text;
+            tempBox.setAttribute("readonly", "");
+            tempBox.style.position = "fixed";
+            tempBox.style.opacity = "0";
+            document.body.appendChild(tempBox);
+            tempBox.select();
+            tempBox.setSelectionRange(0, tempBox.value.length);
+            copied = document.execCommand("copy");
+            tempBox.remove();
+          }
+
+          if (copied) {
+            copyButton.textContent = "Copied!";
+            setTimeout(() => {
+              copyButton.textContent = "Copy";
+            }, 1500);
+          }
+        });
+      }
+    </script>
   </body>
 </html>

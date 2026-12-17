@@ -8,18 +8,29 @@
       .saved-text {
         white-space: pre-wrap;
       }
+
+      .error {
+        color: #b00020;
+      }
     </style>
   </head>
   <body>
     <h1>Shared Clipboard</h1>
 
     <form method="post">
-      <textarea name="text" rows="4" cols="40"></textarea>
-      <button type="submit">Save</button>
+      <textarea name="text" rows="4" cols="40">{{ draft }}</textarea>
+      <button type="submit" name="action" value="save">Save</button>
     </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
 
     <h2>Saved items</h2>
     {% if saved_items %}
+      <form method="post">
+        <button type="submit" name="action" value="clear">Clear</button>
+      </form>
       <ul>
         {% for item in saved_items %}
           <li>

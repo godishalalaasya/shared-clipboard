@@ -15,5 +15,5 @@ def home():
 
 
 if __name__ == "__main__":
-    # 127.0.0.1 means only this laptop can open the page.
-    app.run(host="127.0.0.1", port=8000, debug=False)
+    # 0.0.0.0 means other devices on the same Wi-Fi can open the page too.
+    app.run(host="0.0.0.0", port=8000, debug=False)

@@ -18,20 +18,26 @@
       <button type="submit">Save</button>
     </form>
 
-    <h2>Saved text</h2>
-    {% if saved_text %}
-      <p class="saved-text" id="saved-text">{{ saved_text }}</p>
-      <button type="button" id="copy-button">Copy</button>
+    <h2>Saved items</h2>
+    {% if saved_items %}
+      <ul>
+        {% for item in saved_items %}
+          <li>
+            <p class="saved-text">{{ item }}</p>
+            <button type="button" class="copy-button">Copy</button>
+          </li>
+        {% endfor %}
+      </ul>
     {% else %}
       <p>Nothing saved yet.</p>
     {% endif %}
 
     <script>
-      const copyButton = document.getElementById("copy-button");
+      const copyButtons = document.querySelectorAll(".copy-button");
 
-      if (copyButton) {
-        copyButton.addEventListener("click", async () => {
-          const text = document.getElementById("saved-text").textContent;
+      copyButtons.forEach((button) => {
+        button.addEventListener("click", async () => {
+          const text = button.parentElement.querySelector(".saved-text").textContent;
           let copied = false;
 
           try {
@@ -53,13 +59,13 @@
           }
 
           if (copied) {
-            copyButton.textContent = "Copied!";
+            button.textContent = "Copied!";
             setTimeout(() => {
-              copyButton.textContent = "Copy";
+              button.textContent = "Copy";
             }, 1500);
           }
         });
-      }
+      });
     </script>
   </body>
 </html>

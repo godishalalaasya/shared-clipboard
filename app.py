@@ -2,16 +2,19 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-# For now the saved text lives in memory and disappears when the server stops.
-saved_text = ""
+# Saved items live in memory, newest first, and disappear when the server stops.
+saved_items = []
+MAX_ITEMS = 5
 
 
 @app.route("/", methods=["GET", "POST"])
 def home():
-    global saved_text
     if request.method == "POST":
-        saved_text = request.form.get("text", "")
-    return render_template("index.html", saved_text=saved_text)
+        text = request.form.get("text", "")
+        saved_items.insert(0, text)
+        if len(saved_items) > MAX_ITEMS:
+            saved_items.pop()
+    return render_template("index.html", saved_items=saved_items)
 
 
 if __name__ == "__main__":

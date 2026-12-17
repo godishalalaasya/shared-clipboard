@@ -25,10 +25,10 @@ python -m unittest
 
 ## My to-do list
 
-- [ ] Show a simple page with Flask on port 8000, on the laptop only, with debug mode off
-- [ ] Add a text box and Save button, showing saved text as plain text
-- [ ] Listen on `0.0.0.0` so my phone can open it
-- [ ] Add a Copy button that also works over plain HTTP
-- [ ] Keep the last five items
-- [ ] Reject empty or very long text, and add a Clear button
-- [ ] Write tests for saving, history and limits
+- [x] Show a simple page with Flask on port 8000, on the laptop only, with debug mode off
+- [x] Add a text box and Save button, showing saved text as plain text
+- [x] Listen on `0.0.0.0` so my phone can open it
+- [x] Add a Copy button that also works over plain HTTP
+- [x] Keep the last five items
+- [x] Reject empty or very long text, and add a Clear button
+- [x] Write tests for saving, history and limits

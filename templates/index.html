@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shared Clipboard</title>
+    <style>
+      .saved-text {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Shared Clipboard</h1>
+
+    <form method="post">
+      <textarea name="text" rows="4" cols="40"></textarea>
+      <button type="submit">Save</button>
+    </form>
+
+    <h2>Saved text</h2>
+    {% if saved_text %}
+      <p class="saved-text">{{ saved_text }}</p>
+    {% else %}
+      <p>Nothing saved yet.</p>
+    {% endif %}
+  </body>
+</html>

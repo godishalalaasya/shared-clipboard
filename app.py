@@ -1,23 +1,17 @@
-from flask import Flask
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
+# For now the saved text lives in memory and disappears when the server stops.
+saved_text = ""
 
-@app.route("/")
+
+@app.route("/", methods=["GET", "POST"])
 def home():
-    return """<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shared Clipboard</title>
-  </head>
-  <body>
-    <h1>Shared Clipboard</h1>
-    <p>Hello from my laptop! This is some made-up placeholder text.</p>
-  </body>
-</html>
-"""
+    global saved_text
+    if request.method == "POST":
+        saved_text = request.form.get("text", "")
+    return render_template("index.html", saved_text=saved_text)
 
 
 if __name__ == "__main__":
